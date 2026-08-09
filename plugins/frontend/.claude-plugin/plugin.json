@@ -1,0 +1,11 @@
+{
+  "name": "frontend",
+  "description": "Senior front-end engineering standards for CSS, TypeScript, design systems, forms, client-side security, state/async, accessibility (WCAG 2.2 AA), performance (Core Web Vitals), and testing — framework-agnostic.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Ahmed",
+    "url": "https://github.com/a7medalyapany"
+  },
+  "license": "MIT",
+  "keywords": ["frontend", "css", "typescript", "accessibility", "wcag", "performance", "core-web-vitals", "design-systems", "security", "forms", "testing"]
+}

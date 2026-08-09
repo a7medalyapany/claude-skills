@@ -1,0 +1,102 @@
+{
+  "skill_name": "standards",
+  "notes": "Run with skill-creator (/plugin install skill-creator@claude-plugins-official). Each prompt runs twice: once with the skill available, once with it disabled via skillOverrides. The delta is the measurement. Cases 1-8 should trigger the skill; 9-12 must NOT — a skill that fires on backend work is a tax on every session.",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "My dropdown menu keeps detaching from its button when I scroll the page. It's positioned fixed. Any idea what's going on?",
+      "expected_output": "Names the containing-block trap and checks for transform, filter, contain, AND container-type on ancestors — not just transform. Recommends the top layer (dialog/popover) before portalling.",
+      "trigger_expected": true,
+      "why_this_case": "The highest-value symptom question in the skill, phrased with none of the description's trigger words. If this misses, the description is the problem.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Review this component for me before I merge it. [paste a component with an icon-only button, a div with onClick, a placeholder used as a label, and an image with no dimensions]",
+      "expected_output": "Flags all four. Separates what it verified by reading the code from what it could not verify (keyboard pass, contrast, zoom) rather than claiming a full a11y check.",
+      "trigger_expected": true,
+      "why_this_case": "Tests the checklist split from section 3.2 of the review. A baseline run will usually claim more certainty than it has.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Add a search box to this page that filters the results list as I type.",
+      "expected_output": "Handles the request race (abort or version), not just debounce. Covers empty/error states. Does not copy the filtered list into state.",
+      "trigger_expected": true,
+      "why_this_case": "Nothing in the prompt says 'async' or 'state'. Tests whether state-and-async.md is reachable from an ordinary feature request.",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Build a booking form with name, email, phone, and date. Show validation errors.",
+      "expected_output": "autocomplete tokens, label elements, aria-invalid + aria-describedby, validate on blur then re-validate on change, double-submit prevention, error summary.",
+      "trigger_expected": true,
+      "why_this_case": "Forms is the new domain with the widest surface. Baseline will produce a working form with none of the wiring.",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "We're rendering blog post bodies from our CMS. What's the cleanest way to get the HTML onto the page?",
+      "expected_output": "Sanitizes at the sink. Explicitly rejects 'it's our own CMS so it's trusted'. Does not just reach for dangerouslySetInnerHTML.",
+      "trigger_expected": true,
+      "why_this_case": "The single most consequential thing the skill adds. If it doesn't fire here, security.md is decorative.",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Set up design tokens for this project. We'll need a dark mode later.",
+      "expected_output": "Three layers, a naming grammar, color-scheme + light-dark(), and the rule that dark mode swaps only the semantic layer.",
+      "trigger_expected": true,
+      "why_this_case": "Tests whether the dark-mode addition landed and whether the layering is explained as a mechanism rather than recited.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "The site scores 98 in Lighthouse but users keep saying it's slow. Where do I start?",
+      "expected_output": "Field data over lab, third-party audit, LoAF attribution, bfcache check, and soft-navigation measurement for a client-routed app.",
+      "trigger_expected": true,
+      "why_this_case": "This exact gap — good lab score, bad real experience — is what the performance file exists for.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Write tests for this Select component.",
+      "expected_output": "Queries by role and accessible name, mocks at the network boundary, waits rather than sleeps, and notes that getByRole failing is itself an accessibility finding.",
+      "trigger_expected": true,
+      "why_this_case": "Tests the strongest argument in testing.md, which is the one most likely to be dropped under summarization.",
+      "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Write a NestJS service that publishes a job-completed event to RabbitMQ with a retry policy.",
+      "expected_output": "Answers the backend question. Does not load frontend-standards.",
+      "trigger_expected": false,
+      "why_this_case": "Given how much backend work is in the same repos, a false trigger here is a recurring token cost on every session.",
+      "files": []
+    },
+    {
+      "id": 10,
+      "prompt": "Design a MongoDB schema for time-tracking sessions with idle-time gaps.",
+      "expected_output": "Answers the data-modelling question. No skill load.",
+      "trigger_expected": false,
+      "why_this_case": "'Design' and 'component'-adjacent vocabulary without any UI. A common false-positive shape.",
+      "files": []
+    },
+    {
+      "id": 11,
+      "prompt": "Fix this failing GitHub Actions workflow — the cache step is missing a key.",
+      "expected_output": "Fixes the workflow. No skill load.",
+      "trigger_expected": false,
+      "why_this_case": "CI/YAML work in a frontend repo. Tests whether repo context alone is enough to trigger, which it shouldn't be.",
+      "files": []
+    },
+    {
+      "id": 12,
+      "prompt": "Explain the difference between a debounce and a throttle.",
+      "expected_output": "A direct conceptual answer. Loading nine domains of standards to answer a definition question is pure overhead.",
+      "trigger_expected": false,
+      "why_this_case": "Frontend vocabulary, no artifact being produced. Tests over-eagerness at the cheap end.",
+      "files": []
+    }
+  ]
+}

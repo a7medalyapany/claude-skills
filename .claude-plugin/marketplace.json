@@ -1,0 +1,17 @@
+{
+  "name": "claude-skills",
+  "owner": {
+    "name": "Ahmed",
+    "url": "https://github.com/a7medalyapany"
+  },
+  "description": "Personal library of portable Claude Code skills — domain standards evergreen enough to hold across projects, not tied to any one codebase.",
+  "plugins": [
+    {
+      "name": "frontend",
+      "source": "./plugins/frontend",
+      "description": "Senior front-end engineering standards for CSS, TypeScript, design systems, forms, client-side security, state/async, accessibility (WCAG 2.2 AA), performance (Core Web Vitals), and testing — framework-agnostic.",
+      "category": "development",
+      "keywords": ["frontend", "css", "typescript", "accessibility", "performance", "design-systems", "security", "forms", "testing"]
+    }
+  ]
+}
